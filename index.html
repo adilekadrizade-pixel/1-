@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rumiysa — Бутик современной мусульманской одежды</title>
+  <meta name="description" content="Премиальный интернет-магазин скромной женской одежды Rumiysa в Симферополе. Абайи, платья, хиджабы и аксессуары с доставкой.">
+  <!-- Google Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Верхняя строка уведомления -->
+  <div class="top-banner-bar">
+    <span> Бутик Rumiysa: доставка в города Крыма через СДЕК | г. Симферополь</span>
+  </div>
+
+  <!-- Шапка сайта -->
+  <header class="header" id="siteHeader">
+    <div class="container header-container">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Открыть меню">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <a href="#" class="logo">
+        <span class="logo-text">RUMI-YSA</span>
+        <span class="logo-sub">modest fashion</span>
+      </a>
+
+      <nav class="desktop-nav">
+        <a href="#hero">Главная</a>
+        <a href="#catalog" onclick="filterCategory('all')">Каталог</a>
+        <a href="#new-arrivals">Новинки</a>
+        <a href="#lookbook">Подбор образа</a>
+        <a href="#advantages">Преимущества</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle-btn" id="themeToggleBtn" title="Переключить тему"><i class="fa-solid fa-moon" id="themeIcon"></i></button>
+        <button class="icon-btn search-trigger" id="searchTriggerBtn" title="Поиск товаров">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <button class="icon-btn cart-btn" id="cartBtn" title="Корзина">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Поисковая строка -->
+    <div class="header-search-dropdown" id="headerSearchDropdown">
+      <div class="container search-drop-container">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="headerSearchInput" placeholder="Поиск по названию или описанию (например: абая, шелк, сумка)...">
+        <button class="search-close-btn" id="searchCloseBtn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Мобильное выдвижное меню (360px+) -->
+  <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <div class="logo">
+        <span class="logo-text">RUMI-YSA</span>
+        <span class="logo-sub">modest fashion</span>
+      </div>
+      <button class="mobile-menu-close" id="mobileMenuClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="mobile-menu-links">
+      <a href="#hero" class="mob-link" onclick="closeMobileMenu()">Главная</a>
+      <a href="#catalog" class="mob-link" onclick="filterCategory('all'); closeMobileMenu();">Каталог (12 товаров)</a>
+      <a href="#new-arrivals" class="mob-link" onclick="closeMobileMenu();">Новая коллекция</a>
+      <a href="#lookbook" class="mob-link" onclick="closeMobileMenu();">Собрать образ</a>
+      <a href="#advantages" class="mob-link" onclick="closeMobileMenu();">О магазине</a>
+      <a href="#contacts" class="mob-link" onclick="closeMobileMenu();">Контакты и доставка</a>
+    </div>
+    <div class="mobile-menu-footer">
+      <p><i class="fa-solid fa-location-dot"></i> г. Симферополь, доставка по Крыму</p>
+      <p><i class="fa-solid fa-phone"></i> +7 (978) 000-00-00</p>
+    </div>
+  </div>
+
+  <main>
+    <!-- Главный экран (Hero) -->
+    <section class="hero" id="hero">
+      <div class="hero-bg-overlay"></div>
+      <div class="container hero-content">
+        <div class="hero-badge">Элегантность и благородная скромность</div>
+        <h1 class="hero-title">Мусульманская одежда Rumiysa</h1>
+        <p class="hero-subtitle">Коллекции из натурального шелка, умягченного льна и премиального шифона. Безупречный крой и комфорт для каждого дня.</p>
+        <div class="hero-buttons">
+          <a href="#catalog" class="btn btn-gold-primary" onclick="filterCategory('all')">
+            <span>Перейти к покупкам</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#lookbook" class="btn btn-secondary">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Подобрать образ</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Категории магазина -->
+    <section class="categories-section container">
+      <div class="section-header-row">
+        <h2>Основные категории</h2>
+        <a href="#catalog" class="see-all-link" onclick="filterCategory('all')">Все позиции <i class="fa-solid fa-chevron-right"></i></a>
+      </div>
+      <div class="categories-three-grid" id="categoriesGrid">
+        <div class="category-card" onclick="filterCategory('clothing')">
+          <div class="category-icon"><i class="fa-solid fa-shirt"></i></div>
+          <span>Женская одежда</span>
+          <p class="cat-sub">Абайи, платья, юбки</p>
+        </div>
+        <div class="category-card" onclick="filterCategory('headwear')">
+          <div class="category-icon"><i class="fa-solid fa-crown"></i></div>
+          <span>Головные уборы</span>
+          <p class="cat-sub">Хиджабы, платки, шапочки</p>
+        </div>
+        <div class="category-card" onclick="filterCategory('accessories')">
+          <div class="category-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+          <span>Аксессуары</span>
+          <p class="cat-sub">Сумки, заколки, духи</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Популярные товары -->
+    <section class="products-section container" id="popular-section">
+      <div class="section-title-wrap">
+        <span class="sub-heading">Выбор покупательниц</span>
+        <h2>Популярные товары</h2>
+      </div>
+      <div class="products-grid" id="popularProductsGrid">
+        <!-- Генерируется из products.js -->
+      </div>
+    </section>
+
+    <!-- Новинки коллекции -->
+    <section class="products-section container" id="new-arrivals">
+      <div class="section-title-wrap">
+        <span class="sub-heading">Свежие поступления</span>
+        <h2>Новая коллекция</h2>
+      </div>
+      <div class="products-grid" id="newProductsGrid">
+        <!-- Генерируется из products.js -->
+      </div>
+    </section>
+
+    <!-- Каталог товаров с полноценными фильтрами -->
+    <section class="catalog-section container" id="catalog">
+      <div class="section-title-wrap">
+        <span class="sub-heading">Каталог Rumiysa</span>
+        <h2>Полный ассортимент</h2>
+      </div>
+
+      <!-- Кнопки категорий -->
+      <div class="catalog-filters-scroll" id="catalogFilters">
+        <!-- Генерируется из products.js -->
+      </div>
+
+      <!-- Панель фильтров: Категория, Размер, Цвет, Цена и Сортировка -->
+      <div class="catalog-toolbar-advanced">
+        <div class="search-filter-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="catalogSearchInput" placeholder="Поиск по названию...">
+        </div>
+        
+        <div class="filters-row-secondary">
+          <!-- Фильтр по цвету -->
+          <div class="dropdown-filter">
+            <select id="colorFilterSelect">
+              <option value="all">Все цвета</option>
+              <option value="Кремовый">Кремовый</option>
+              <option value="Молочный">Молочный</option>
+              <option value="Песочный">Песочный</option>
+              <option value="Шоколадный">Шоколадный</option>
+              <option value="Черный">Черный</option>
+              <option value="Золотистый">Золотистый</option>
+            </select>
+          </div>
+
+          <!-- Фильтр по размеру -->
+          <div class="dropdown-filter">
+            <select id="sizeFilterSelect">
+              <option value="all">Все размеры</option>
+              <option value="XS">XS</option>
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+              <option value="Универсальный">Универсальный</option>
+            </select>
+          </div>
+
+          <!-- Фильтр по максимальной цене -->
+          <div class="price-range-filter">
+            <label for="priceRangeInput">Цена до: <strong id="priceRangeValue">15 000 ₽</strong></label>
+            <input type="range" id="priceRangeInput" min="500" max="15000" step="500" value="15000">
+          </div>
+
+          <!-- Сортировка -->
+          <div class="sort-box">
+            <label for="sortSelect">Сортировка:</label>
+            <select id="sortSelect">
+              <option value="default">По умолчанию</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="price-desc">Сначала дороже</option>
+              <option value="new">Сначала новинки</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Сетка всех товаров -->
+      <div class="products-grid catalog-grid" id="catalogProductsGrid">
+        <!-- Генерируется из products.js -->
+      </div>
+
+      <!-- Сообщение если ничего не найдено -->
+      <div class="no-products hidden" id="noProductsMsg">
+        <i class="fa-solid fa-box-open"></i>
+        <h3>Товары не найдены</h3>
+        <p>Попробуйте сбросить фильтры или изменить поисковый запрос.</p>
+        <button class="btn btn-primary" onclick="resetFilters()">Сбросить фильтры</button>
+      </div>
+    </section>
+
+    <!-- Уникальная дополнительная функция: Интерактивный «Подбор образа» (Lookbook Builder) -->
+    <section class="constructor-section" id="lookbook">
+      <div class="container constructor-inner">
+        <div class="constructor-text">
+          <span class="sub-heading">Специальная функция</span>
+          <h2>Собрать гармоничный образ</h2>
+          <p>Ответьте на 3 вопроса, и наш онлайн-стилист мгновенно скомпонует полный ансамбль из абайи/платья, подходящего хиджаба и аксессуаров.</p>
+          <ul class="constructor-features">
+            <li><i class="fa-solid fa-check"></i> Сочетание оттенков (молочный, песочный, шоколад)</li>
+            <li><i class="fa-solid fa-check"></i> Быстрое добавление в корзину</li>
+            <li><i class="fa-solid fa-check"></i> Отправка готового заказа прямо в Telegram</li>
+          </ul>
+        </div>
+        <div class="constructor-card">
+          <div id="quizStep1" class="quiz-step active">
+            <h3>Шаг 1 из 3: Что является основой образа?</h3>
+            <div class="quiz-options">
+              <label class="quiz-opt"><input type="radio" name="q_type" value="clothing" checked> <span>Шелковая Абая или Платье</span></label>
+              <label class="quiz-opt"><input type="radio" name="q_type" value="headwear"> <span>Шелковый Хиджаб или Палантин</span></label>
+              <label class="quiz-opt"><input type="radio" name="q_type" value="accessories"> <span>Сумка и парфюм</span></label>
+            </div>
+            <button class="btn btn-primary quiz-next-btn" onclick="nextQuizStep(2)">Далее <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+
+          <div id="quizStep2" class="quiz-step">
+            <h3>Шаг 2 из 3: Ваш предпочтительный размер</h3>
+            <div class="quiz-options">
+              <label class="quiz-opt"><input type="radio" name="q_size" value="S" checked> <span>XS — S (40-42)</span></label>
+              <label class="quiz-opt"><input type="radio" name="q_size" value="M"> <span>M (44-46)</span></label>
+              <label class="quiz-opt"><input type="radio" name="q_size" value="L"> <span>L — XL (48-52)</span></label>
+            </div>
+            <div class="quiz-btns">
+              <button class="btn btn-secondary" onclick="nextQuizStep(1)">Назад</button>
+              <button class="btn btn-primary" onclick="nextQuizStep(3)">Далее</button>
+            </div>
+          </div>
+
+          <div id="quizStep3" class="quiz-step">
+            <h3>Шаг 3 из 3: Основной тон палитры</h3>
+            <div class="quiz-options">
+              <label class="quiz-opt"><input type="radio" name="q_color" value="Кремовый" checked> <span>Кремовый / Молочный</span></label>
+              <label class="quiz-opt"><input type="radio" name="q_color" value="Шоколадный"> <span>Шоколадный / Глубокий темный</span></label>
+              <label class="quiz-opt"><input type="radio" name="q_color" value="Песочный"> <span>Песочный / Нюд</span></label>
+            </div>
+            <div class="quiz-btns">
+              <button class="btn btn-secondary" onclick="nextQuizStep(2)">Назад</button>
+              <button class="btn btn-primary" onclick="finishQuiz()">Собрать образ</button>
+            </div>
+          </div>
+
+          <div id="quizResult" class="quiz-step">
+            <div class="quiz-success-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <h3>Ваш персональный образ подобран!</h3>
+            <p id="quizResultText">Все позиции соответствуют канонам скромности и премиального стиля.</p>
+            <button class="btn btn-primary" onclick="showQuizFilteredCatalog()">Посмотреть в каталоге</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Преимущества магазина -->
+    <section class="advantages-section container" id="advantages">
+      <div class="section-title-wrap">
+        <span class="sub-heading">Стандарты Rumiysa</span>
+        <h2>Почему нам доверяют</h2>
+      </div>
+      <div class="advantages-grid">
+        <div class="advantage-card">
+          <div class="adv-icon"><i class="fa-solid fa-gem"></i></div>
+          <h3>Премиальные ткани</h3>
+          <p>Натуральный дубайский шелк, лен и плотный шифон, не просвечивающие и сохраняющие цвет после стирок.</p>
+        </div>
+        <div class="advantage-card">
+          <div class="adv-icon"><i class="fa-solid fa-truck-fast"></i></div>
+          <h3>Доставка СДЕК</h3>
+          <p>Бережная и быстрая отправка заказов в Симферополь, Севастополь, Ялту, Евпаторию и другие города.</p>
+        </div>
+        <div class="advantage-card">
+          <div class="adv-icon"><i class="fa-solid fa-scissors"></i></div>
+          <h3>Безупречный крой</h3>
+          <p>Разработка лекал в строгом соответствии с эстетикой скромности (modest wear): комфортная длина и посадка.</p>
+        </div>
+        <div class="advantage-card">
+          <div class="adv-icon"><i class="fa-brands fa-telegram"></i></div>
+          <h3>Связь в Telegram</h3>
+          <p>Моментальное подтверждение заказов и поддержка стилиста прямо в Telegram.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакты и доставка -->
+    <section class="contacts-section container" id="contacts">
+      <div class="contacts-box">
+        <div class="contacts-info">
+          <span class="sub-heading">Связь и информация</span>
+          <h2>Контакты и Доставка</h2>
+          <p class="contacts-desc">Мы всегда на связи, чтобы помочь с выбором фасона, подбором размера и уточнением наличия.</p>
+          
+          <ul class="contact-details">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <strong>Город и доставка:</strong>
+                <span>г. Симферополь, доставка транспортной компанией СДЕК по городам Крыма и РФ</span>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <div>
+                <strong>Телефон для справок:</strong>
+                <span>+7 (978) 000-00-00</span>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-arrow-rotate-left"></i>
+              <div>
+                <strong>Условия возврата:</strong>
+                <span>Возврат или обмен в течение 14 дней при сохранении товарного вида и бирок</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="social-links-row">
+            <a href="https://t.me/rumiysa_admin" target="_blank" class="soc-link" title="Telegram"><i class="fa-brands fa-telegram"></i></a>
+            <a href="https://vk.com/rumiysa" target="_blank" class="soc-link" title="ВКонтакте"><i class="fa-brands fa-vk"></i></a>
+            <a href="https://wa.me/79780000000" target="_blank" class="soc-link" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div class="contacts-map-placeholder">
+          <div class="map-card-content">
+            <i class="fa-solid fa-truck-ramp-box"></i>
+            <h3>Города доставки СДЕК</h3>
+            <p>Удобный выбор ближайшего пункта выдачи при оформлении заказа.</p>
+            <div class="crimean-cities-tags">
+              <span>Симферополь</span>
+              <span>Севастополь</span>
+              <span>Ялта</span>
+              <span>Евпатория</span>
+              <span>Керчь</span>
+              <span>Феодосия</span>
+              <span>Бахчисарай</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал сайта -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-col">
+        <a href="#" class="logo footer-logo">
+          <span class="logo-text">RUMI-YSA</span>
+          <span class="logo-sub">modest fashion</span>
+        </a>
+        <p class="footer-about">Премиальный интернет-магазин скромной мусульманской женской одежды. г. Симферополь.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Категории</h4>
+        <ul>
+          <li><a href="#catalog" onclick="filterCategory('clothing')">Женская одежда</a></li>
+          <li><a href="#catalog" onclick="filterCategory('headwear')">Головные уборы</a></li>
+          <li><a href="#catalog" onclick="filterCategory('accessories')">Аксессуары</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Покупателям</h4>
+        <ul>
+          <li><a href="#advantages">О бренде</a></li>
+          <li><a href="#contacts">Доставка СДЕК</a></li>
+          <li><a href="#contacts">Возврат и обмен</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Telegram-канал</h4>
+        <p>Подписывайтесь на наш Telegram, чтобы первыми видеть эксклюзивные новинки.</p>
+        <a href="https://t.me/rumiysa_admin" target="_blank" class="btn btn-primary" style="font-size:0.85rem; padding:8px 16px;">
+          <i class="fa-brands fa-telegram"></i> Перейти в Telegram
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>&copy; 2026 Rumiysa. Все права защищены. г. Симферополь.</p>
+    </div>
+  </footer>
+
+  <!-- Модальное окно товара (Подробная карточка) -->
+  <div class="modal-overlay" id="productModalOverlay">
+    <div class="product-modal" id="productModal">
+      <button class="modal-close-btn" id="modalCloseBtn"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-body" id="modalBodyContent">
+        <!-- Генерируется из app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Боковая панель корзины (Drawer) -->
+  <div class="cart-drawer-overlay" id="cartDrawerOverlay"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h3><i class="fa-solid fa-bag-shopping"></i> Корзина</h3>
+      <button class="cart-close-btn" id="cartCloseBtn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-drawer-body" id="cartDrawerBody">
+      <!-- Список товаров в корзине -->
+    </div>
+    <div class="cart-drawer-footer" id="cartDrawerFooter">
+      <!-- Итоговая стоимость и кнопка «Оформить заказ» -->
+    </div>
+  </div>
+
+  <!-- Модальное окно оформления заказа с переходом в Telegram -->
+  <div class="modal-overlay" id="checkoutModalOverlay">
+    <div class="checkout-modal" id="checkoutModal">
+      <button class="modal-close-btn" id="checkoutCloseBtn"><i class="fa-solid fa-xmark"></i></button>
+      <div class="checkout-header">
+        <h2>Оформление заказа в Telegram</h2>
+        <p>После заполнения формы заказ откроется в вашем Telegram с полным расчетом</p>
+      </div>
+
+      <div class="checkout-grid-layout">
+        <!-- Предпросмотр выбранных товаров -->
+        <div class="checkout-items-preview" id="checkoutItemsPreview">
+          <!-- Товары из корзины -->
+        </div>
+
+        <!-- Форма контактов -->
+        <form class="checkout-form" id="checkoutForm" onsubmit="submitTelegramOrder(event)">
+          <div class="form-group">
+            <label>Имя и фамилия *</label>
+            <input type="text" id="orderName" required placeholder="Например: Фатима Алиева">
+          </div>
+          <div class="form-group">
+            <label>Номер телефона *</label>
+            <input type="tel" id="orderPhone" required placeholder="+7 (978) 123-45-67">
+          </div>
+          <div class="form-group">
+            <label>Город доставки *</label>
+            <select id="orderCity" required>
+              <option value="">Выберите город</option>
+              <!-- Заполняется из products.js -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Адрес доставки или ПВЗ СДЕК *</label>
+            <textarea id="orderAddress" rows="2" required placeholder="Улица, дом или пункт СДЕК"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Комментарий к заказу (необязательно)</label>
+            <textarea id="orderComment" rows="2" placeholder="Пожелания по времени звонка, рост..."></textarea>
+          </div>
+
+          <div class="checkout-summary-box">
+            <div class="sum-row"><span>Всего позиций:</span> <span id="checkoutTotalCount">0 шт.</span></div>
+            <div class="sum-row"><span>Итоговая сумма:</span> <strong id="checkoutTotalPrice">0 ₽</strong></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary checkout-submit-btn" id="submitOrderBtn">
+            <i class="fa-brands fa-telegram"></i> Отправить заказ в Telegram
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно подтверждения отправки в Telegram -->
+  <div class="modal-overlay" id="telegramNoticeOverlay">
+    <div class="success-modal" id="telegramNoticeModal">
+      <div class="success-icon"><i class="fa-brands fa-telegram"></i></div>
+      <h2>Проверьте заказ в Telegram</h2>
+      <p class="success-desc">Мы подготовили текст вашего заказа. Нажмите <strong>«Отправить»</strong> в открывшемся диалоге Telegram для подтверждения.</p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button class="btn btn-primary" id="openTelegramDirectBtn">
+          <i class="fa-solid fa-paper-plane"></i> Открыть Telegram еще раз
+        </button>
+        <button class="btn btn-secondary" onclick="copyOrderTextToClipboard()">
+          <i class="fa-solid fa-copy"></i> Скопировать текст заказа
+        </button>
+        <button class="btn btn-outline" onclick="closeNoticeAndReset()">
+          Закрыть и продолжить покупки
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Всплывающее уведомление (Тост) -->
+  <div class="toast-notification" id="toastNotification">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastText">Товар успешно добавлен в корзину!</span>
+  </div>
+
+  <!-- Подключение скриптов без сложной сборки -->
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
